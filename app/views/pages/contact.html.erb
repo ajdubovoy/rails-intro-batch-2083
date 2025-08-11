@@ -1,0 +1,24 @@
+<h1>Contact Us</h1>
+
+<p>We would be happy to hear from you!</p>
+
+<h2>Our Team</h2>
+
+<form action="/contact" method="GET">
+  <label for="member">Who do you want to search for?</label>
+  <input id="member" name="member"
+  placeholder="Jane Doe"
+  type="text" value="<%= @search_term %>">
+
+  <input type="submit">
+</form>
+
+<p>You searched for: <%= @search_term %></p>
+
+<ol>
+  <% @members.each do |member| %>
+    <li>Hi, <%= member.capitalize %></li>
+  <% end %>
+</ol>
+
+<%= link_to "About Us", about_path %>
